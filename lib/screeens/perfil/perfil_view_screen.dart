@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
-import 'package:mobile_studegate/screeens/situacao_academica/upload_foto_screen.dart';
+import 'package:mobile_studegate/screeens/perfil/upload_foto_screen.dart';
 import 'package:mobile_studegate/models/curso.dart';
 import 'package:mobile_studegate/models/aluno.dart';
 import 'package:mobile_studegate/main.dart';
 import 'package:mobile_studegate/services/aluno_service.dart';
-import 'package:mobile_studegate/screeens/rematricula_online/rematricula_edit_aluno_screen.dart';
+import 'package:mobile_studegate/screeens/perfil/usuario_edit_screen.dart';
 // import 'package:mobile_studegate/views/upload_imagem_aluno.dart'; // Certifique-se que esse caminho está correto
 
-class SituacaoAcademicaViewScreen extends StatefulWidget {
+class PerfilViewScreen extends StatefulWidget {
   final Curso curso;
   final bool showBack;
 
-  const SituacaoAcademicaViewScreen({super.key, required this.curso, this.showBack = true});
+  const PerfilViewScreen({super.key, required this.curso, this.showBack = true});
 
   @override
-  State<SituacaoAcademicaViewScreen> createState() => _SituacaoAcademicaViewScreenState();
+  State<PerfilViewScreen> createState() => _PerfilViewScreenState();
 }
 
-class _SituacaoAcademicaViewScreenState extends State<SituacaoAcademicaViewScreen> {
+class _PerfilViewScreenState extends State<PerfilViewScreen> {
   Aluno? _aluno;
   bool _loading = true;
   String? _error;
@@ -224,7 +224,7 @@ class _SituacaoAcademicaViewScreenState extends State<SituacaoAcademicaViewScree
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const EditarAlunoScreen(),
+                              builder: (context) => const EditarUsuario(),
                             ),
                           ).then((ok) async {
                             if (ok == true) {

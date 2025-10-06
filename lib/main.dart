@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:mobile_studegate/screeens/analise_curricular/analise_curricular_screen.dart';
-import 'package:mobile_studegate/screeens/boletim/boletim_screen.dart';
-import 'package:mobile_studegate/screeens/grade_curricular/grade_curricular_screen.dart';
 import 'package:mobile_studegate/screeens/home/home_screen.dart';
 import 'package:mobile_studegate/screeens/login/login_screen.dart'; // Supondo que você tenha uma tela de login
-import 'package:mobile_studegate/screeens/rematricula_online/rematricula_edit_aluno_screen.dart';
-import 'package:mobile_studegate/screeens/rematricula_online/rematricula_online_screen.dart';
-import 'package:mobile_studegate/screeens/situacao_academica/situacao_academica_view_screen.dart';
+import 'package:mobile_studegate/screeens/perfil/perfil_view_screen.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
@@ -114,8 +109,6 @@ class _NavigationExampleState extends State<NavigationExample> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: NavigationBar(
-        
-
         onDestinationSelected: (int index) {
           setState(() {
             currentPageIndex = index;
@@ -128,53 +121,24 @@ class _NavigationExampleState extends State<NavigationExample> {
             icon: Icon(Icons.home_outlined),
             label: 'Home',
           ),
-
-          NavigationDestination(
-            selectedIcon: Icon(Icons.book),
-            icon: Icon(Icons.book_outlined),
-            label: 'Boletim',
-          ),
-
-          NavigationDestination(
-            selectedIcon: Icon(Icons.school),
-            icon: Icon(Icons.school_outlined),
-            label: 'Grade',
-          ),
-
-          NavigationDestination(
-            selectedIcon: Icon(Icons.how_to_reg),
-            icon: Icon(Icons.how_to_reg_outlined),
-            label: 'Rematrícula',
-          ),
-
-          NavigationDestination(
-            selectedIcon: Icon(Icons.insights),
-            icon: Icon(Icons.insights_outlined),
-            label: 'Análise',
-          ),
-
           NavigationDestination(
             selectedIcon: Icon(Icons.account_circle),
             icon: Icon(Icons.account_circle_outlined),
-            label: 'Situação'
+            label: 'Perfil',
           ),
 
         ],
       ),
       body: <Widget>[
         HomeScreen(onNavigate: navigateToPage),
-        BoletimScaffold(),
-        GradeCurricularScaffold(),
-        EditarAlunoScreen(),
-        AnaliseCurricularScaffold(),
-        const SituacaoAcademicaTab(),
+        const PerfilTab(),
       ][currentPageIndex],
     );
   }
 }
 
-class SituacaoAcademicaTab extends StatelessWidget {
-  const SituacaoAcademicaTab({super.key});
+class PerfilTab extends StatelessWidget {
+  const PerfilTab({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +156,7 @@ class SituacaoAcademicaTab extends StatelessWidget {
           );
         }
         final curso = user.cursos.first;
-        return SituacaoAcademicaViewScreen(curso: curso, showBack: false);
+        return PerfilViewScreen(curso: curso, showBack: false);
       },
     );
   }
