@@ -53,7 +53,11 @@ class _EditarAlunoScreenState extends State<EditarAlunoScreen> {
     _telefoneCelular2Controller = TextEditingController();
     _telefoneFixoController = TextEditingController();
     
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // Força atualização dos dados do usuário via token antes de preencher os campos
+      try {
+        await Provider.of<AuthProvider>(context, listen: false).checkLoginStatus();
+      } catch (_) {}
       _carregarDadosDoUsuario();
     });
   }
@@ -111,38 +115,38 @@ class _EditarAlunoScreenState extends State<EditarAlunoScreen> {
         return;
       }
 
-      // Preparar os dados para atualização
-      Map<String, dynamic> dadosAtualizados = {
-        "corRaca": _corRacaController.text,
-        "uf": _ufController.text,
-        "cidade": _cidadeController.text,
-        "bairro": _bairroController.text,
-        "cep": _cepController.text,
-        "logradouro": _logradouroController.text,
-        "numero": _numeroController.text,
-        "complemento": _complementoController.text,
-        "emailPessoal": _emailPessoalController.text,
-        "telefoneCelular1": _telefoneCelular1Controller.text,
-        "telefoneCelular2": _telefoneCelular2Controller.text,
-        "telefoneFixo": _telefoneFixoController.text,
-      };
+      // Preparar os dados para atualização (somente campos preenchidos)
+      Map<String, dynamic> dadosAtualizados = {};
+      void putIfNotEmpty(String key, String value) {
+        if (value.trim().isNotEmpty) dadosAtualizados[key] = value.trim();
+      }
+      putIfNotEmpty("corRaca", _corRacaController.text);
+      putIfNotEmpty("uf", _ufController.text);
+      putIfNotEmpty("cidade", _cidadeController.text);
+      putIfNotEmpty("bairro", _bairroController.text);
+      putIfNotEmpty("cep", _cepController.text);
+      putIfNotEmpty("logradouro", _logradouroController.text);
+      putIfNotEmpty("numero", _numeroController.text);
+      putIfNotEmpty("complemento", _complementoController.text);
+      putIfNotEmpty("emailPessoal", _emailPessoalController.text);
+      putIfNotEmpty("telefoneCelular1", _telefoneCelular1Controller.text);
+      putIfNotEmpty("telefoneCelular2", _telefoneCelular2Controller.text);
+      putIfNotEmpty("telefoneFixo", _telefoneFixoController.text);
 
       try {
-        final response = await updateAluno(aluno.id.toString(), dadosAtualizados);
+  final response = await updateAluno(dadosAtualizados);
         
         setState(() {
           _isLoading = false;
         });
 
         if (response.statusCode == 200 || response.statusCode == 204) {
-          // Atualiza os dados do aluno no AuthProvider
-          // await Provider.of<AuthProvider>(context, listen: false).atualizarDadosUser(dadosAtualizados);
-          
+          // Recarrega dados do usuário via token e volta para a página de perfil
+          try {
+            await Provider.of<AuthProvider>(context, listen: false).checkLoginStatus();
+          } catch (_) {}
           if (!mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Informações atualizadas com sucesso!'))
-          );
-          // Navigator.pop(context, true);
+          Navigator.pop(context, true);
         } else {
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
@@ -193,9 +197,7 @@ class _EditarAlunoScreenState extends State<EditarAlunoScreen> {
               hintStyle: TextStyle(color: Colors.grey[400]),
             ),
             validator: customValidator ?? (value) {
-              if (value == null || value.isEmpty) {
-                return 'Informe o(a) ${label.toLowerCase()}';
-              }
+              // Campos não são obrigatórios por padrão; só validamos se customValidator informar
               return null;
             },
           ),
@@ -238,7 +240,7 @@ class _EditarAlunoScreenState extends State<EditarAlunoScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'REMATRÍCULA - Atualizar dados Pessoais',
+          'DADOS PESSOAIS',
           style: TextStyle(color: fontColor),
         ),
         backgroundColor: primaryColor,
@@ -416,16 +418,13 @@ class _EditarAlunoScreenState extends State<EditarAlunoScreen> {
                         hintText: 'Ex: meuemail@exemplo.com',
                         keyboardType: TextInputType.emailAddress,
                         customValidator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Informe o email pessoal';
+                          // Email é opcional; se preenchido, valida formato
+                          if (value != null && value.isNotEmpty) {
+                            final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+                            if (!emailRegex.hasMatch(value)) {
+                              return 'Informe um email válido';
+                            }
                           }
-                          
-                          // Validação de email com Regex
-                          final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-                          if (!emailRegex.hasMatch(value)) {
-                            return 'Informe um email válido';
-                          }
-                          
                           return null;
                         },
                       ),

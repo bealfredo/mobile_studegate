@@ -61,8 +61,8 @@ class Aluno {
     final json = jsonData as Map;
     
     return Aluno(
-      id: json['id'],
-      periodoAtual: json['periodoAtual'],
+      id: (json['id'] as num).toInt(),
+      periodoAtual: (json['periodoAtual'] as num).toInt(),
       matricula: json['matricula'],
       matriculaPendente: json['matriculaPendente'] ?? false,
       nome: json['nome'],

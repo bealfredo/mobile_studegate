@@ -18,7 +18,7 @@ class Curso {
     final json = jsonData as Map;
     
     return Curso(
-      id: json['id'],
+      id: (json['id'] as num).toInt(),
       nome: json['nome'],
       codigo: json['codigo'],
       disciplinas: json['disciplinas'] != null 

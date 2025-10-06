@@ -25,13 +25,13 @@ class Disciplina {
     final json = jsonData as Map;
 
     return Disciplina(
-      id: json['id'],
+      id: (json['id'] as num).toInt(),
       periodoLetivo: json['periodoLetivo'],
       codigo: json['codigo'],
       nome: json['nome'],
-      cargaHoraria: json['cargaHoraria'],
-      creditos: json['creditos'],
-      periodoCurso: json['periodoCurso'],
+      cargaHoraria: (json['cargaHoraria'] as num).toInt(),
+      creditos: (json['creditos'] as num).toInt(),
+      periodoCurso: (json['periodoCurso'] as num).toInt(),
       matriculas: json['matriculas'] != null
           ? (json['matriculas'] as List)
               .map((m) => MatriculaDisciplina.fromJson(m))

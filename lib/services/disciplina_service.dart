@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:mobile_studegate/main.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:mobile_studegate/models/disciplina.dart';
 
 // Future<dynamic> getMedias() async {
@@ -66,15 +67,29 @@ import 'package:mobile_studegate/models/disciplina.dart';
 
 
 Future<List<Disciplina>> getDisciplinasByCurso(int cursoId) async {
-  var url = Uri.parse('http://localhost:8080/alunos/disciplinas/findByCurso/$cursoId');
+  var url = Uri.parse('$baseUrlApi/alunos/disciplinas/findByCurso/$cursoId');
   
   try {
+    // Recupera token salvo no Hive (se existir)
+    String? token;
+    try {
+      final box = await Hive.openBox('auth_box');
+      token = box.get('auth_token');
+    } catch (_) {}
+
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      'accept': '*/*',
+    };
+    if (token != null && token.isNotEmpty) {
+      headers['Authorization'] = token.startsWith('Bearer ')
+          ? token
+          : 'Bearer $token';
+    }
+
     var response = await http.get(
       url,
-      headers: {
-        'Content-Type': 'application/json',
-        'accept': '*/*',
-      },
+      headers: headers,
     );
 
     if (response.statusCode == 200) {

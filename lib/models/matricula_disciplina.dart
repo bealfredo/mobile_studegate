@@ -20,11 +20,11 @@ class MatriculaDisciplina {
   // Se você tem um método fromJson, atualize-o também:
   factory MatriculaDisciplina.fromJson(Map<dynamic, dynamic> json) {
     return MatriculaDisciplina(
-      id: json['id'],
+      id: (json['id'] as num).toInt(),
       a1: json['a1'] != null ? (json['a1'] as num).toDouble() : null,
       a2: json['a2'] != null ? (json['a2'] as num).toDouble() : null,
       exameFinal: json['exameFinal'] != null ? (json['exameFinal'] as num).toDouble() : null,
-      frequencia: json['frequencia'],
+      frequencia: json['frequencia'] != null ? (json['frequencia'] as num).toInt() : null,
       mediaFinal: json['mediaFinal'] != null ? (json['mediaFinal'] as num).toDouble() : null,
       statusMatriculaDisciplina: json['statusMatriculaDisciplina'],
     );

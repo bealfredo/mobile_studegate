@@ -10,11 +10,13 @@ class AuthProvider extends ChangeNotifier {
   bool _isLoading = false;
   final String _boxName = 'auth_box';
   String? _errorMessage;
+  String? _token; // Authorization token returned in headers
 
   Aluno? get user => _user;
   bool get isLoggedIn => _user != null;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
+  String? get token => _token;
 
   AuthProvider() {
     checkLoginStatus(); // <- aqui é mais seguro
@@ -37,6 +39,7 @@ class AuthProvider extends ChangeNotifier {
     
     if (_user == null) {
       await box.delete('user_data');
+  await box.delete('auth_token');
       return;
     }
     
@@ -72,24 +75,68 @@ class AuthProvider extends ChangeNotifier {
     // print('Salvando usuário no Hive: $_user');
 
     await box.put('user_data', userData);
+    if (_token != null && _token!.isNotEmpty) {
+      await box.put('auth_token', _token);
+    }
   }
   
   // Carregar dados do usuário
   Future<void> checkLoginStatus() async {
+    _isLoading = true;
+    notifyListeners();
+
     final box = await Hive.openBox(_boxName);
-    final userData = box.get('user_data');
-    
-    if (userData != null) {
+    final cachedUserData = box.get('user_data');
+    _token = box.get('auth_token');
+
+    // Fallback: tenta carregar do cache primeiro (exibição imediata/offline)
+    if (cachedUserData != null) {
       try {
-        // print('Usuário carregado do Hive: ${userData}');
-        _user = Aluno.fromJson(userData);
-      } catch (e) {
-        // print('Erro ao carregar usuário do Hive: $e');
+        _user = Aluno.fromJson(cachedUserData);
+      } catch (_) {
         _user = null;
       }
     } else {
       _user = null;
     }
+    notifyListeners();
+
+    // Se existir token, sempre buscar informações atualizadas do usuário
+    if (_token != null && _token!.isNotEmpty) {
+      try {
+        final response = await getAlunoByToken();
+
+        // Atualiza token se servidor enviar um novo no header
+        final headers = response.headers;
+        final refreshedToken = headers['authorization'] ?? headers['Authorization'] ?? headers['x-auth-token'] ?? headers['token'];
+        if (refreshedToken != null && refreshedToken.isNotEmpty) {
+          _token = refreshedToken;
+          await box.put('auth_token', _token);
+        }
+
+        if (response.statusCode >= 200 && response.statusCode < 300 && response.body.isNotEmpty) {
+          try {
+            final data = jsonDecode(utf8.decode(response.bodyBytes));
+            _user = Aluno.fromJson(data);
+            // Atualiza o cache com as novas informações
+            await _saveUserData();
+          } catch (_) {
+            // Se falhar ao parsear, mantém dados do cache
+          }
+        } else if (response.statusCode == 401 || response.statusCode == 403) {
+          // Token inválido/expirado: limpa sessão
+          _user = null;
+          _token = null;
+          await box.delete('user_data');
+          await box.delete('auth_token');
+        } else {
+          // Outros erros do servidor: mantém cache (modo offline)
+        }
+      } catch (_) {
+        // Erro de rede: mantém dados em cache
+      }
+    }
+
     _isLoading = false;
     notifyListeners();
   }
@@ -104,8 +151,14 @@ class AuthProvider extends ChangeNotifier {
       // Chama o serviço de login com os parâmetros na ordem correta
       http.Response response = await loginStudent(email, password);
 
-      // print('Status code: ${response.statusCode}');
-      // print('Response body: ${response.body}');
+      // Captura token do header (case-insensitive em http package)
+      final headers = response.headers;
+      final tokenFromHeader = headers['authorization'] ?? headers['Authorization'] ?? headers['x-auth-token'] ?? headers['token'];
+      if (tokenFromHeader != null && tokenFromHeader.isNotEmpty) {
+        _token = tokenFromHeader;
+        final box = await Hive.openBox(_boxName);
+        await box.put('auth_token', _token);
+      }
 
       // Se recebeu uma resposta com corpo
       if (response.body.isNotEmpty) {
@@ -190,6 +243,7 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> logout() async {
     _user = null;
+  _token = null;
     await _saveUserData();
     notifyListeners();
   }

@@ -7,13 +7,14 @@ import 'package:mobile_studegate/screeens/home/home_screen.dart';
 import 'package:mobile_studegate/screeens/login/login_screen.dart'; // Supondo que você tenha uma tela de login
 import 'package:mobile_studegate/screeens/rematricula_online/rematricula_edit_aluno_screen.dart';
 import 'package:mobile_studegate/screeens/rematricula_online/rematricula_online_screen.dart';
-import 'package:mobile_studegate/screeens/situacao_academica/situacao_academica_screen.dart';
+import 'package:mobile_studegate/screeens/situacao_academica/situacao_academica_view_screen.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
 
 
-const baseUrlApi = 'http://31.97.43.187:80';
+// const baseUrlApi = 'http://31.97.43.187:80';
+const baseUrlApi = 'http://72.60.3.7:8080';
 
 const Color primaryGray = Color(0xFF333333); 
 const Color secondaryGray = Color(0xFF4D4D4D);
@@ -166,8 +167,33 @@ class _NavigationExampleState extends State<NavigationExample> {
         GradeCurricularScaffold(),
         EditarAlunoScreen(),
         AnaliseCurricularScaffold(),
-        SituacaoAcademicaScaffold(),
+        const SituacaoAcademicaTab(),
       ][currentPageIndex],
+    );
+  }
+}
+
+class SituacaoAcademicaTab extends StatelessWidget {
+  const SituacaoAcademicaTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<AuthProvider>(
+      builder: (context, authProvider, _) {
+        final user = authProvider.user;
+        if (user == null) {
+          return const Scaffold(
+            body: Center(child: Text('Usuário não encontrado')),
+          );
+        }
+        if (user.cursos.isEmpty) {
+          return const Scaffold(
+            body: Center(child: Text('Nenhum curso encontrado')),
+          );
+        }
+        final curso = user.cursos.first;
+        return SituacaoAcademicaViewScreen(curso: curso, showBack: false);
+      },
     );
   }
 }
