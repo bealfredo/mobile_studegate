@@ -96,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       // Título
                       const Text(
-                        'Portal do Aluno',
+                        'Portal do Usuario',
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,

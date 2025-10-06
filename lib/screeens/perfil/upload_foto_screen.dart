@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_studegate/main.dart';
 import 'package:mobile_studegate/providers/auth_provider.dart';
-import 'package:mobile_studegate/services/aluno_service.dart';
+import 'package:mobile_studegate/services/usuario_service.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 
 
 class UploadFotoScreen extends StatefulWidget {
@@ -80,7 +79,7 @@ class _UploadFotoScreenState extends State<UploadFotoScreen> {
     });
     
     try {
-      final response = await uploadImagemAluno(user.id.toString(), _imagem!);
+      final response = await uploadImagemUsuario(user.id.toString(), _imagem!);
       
       if (response.statusCode == 200 || response.statusCode == 201) {
         // Atualizar dados do usuário para obter a nova imagem

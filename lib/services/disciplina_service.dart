@@ -47,7 +47,7 @@ import 'package:mobile_studegate/models/disciplina.dart';
 // }
 
 // Future<http.Response> findByCurso(int idCurso) async {
-//   final url = Uri.parse('$baseUrlApi/alunos/disciplinas/findByCurso/$idCurso');
+//   final url = Uri.parse('$baseUrlApi/usuarios/disciplinas/findByCurso/$idCurso');
   
 //   try {
 //     final response = await http.post(

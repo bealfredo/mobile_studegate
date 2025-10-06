@@ -1,6 +1,6 @@
 # mobile_studegate
 
-Aluno: *ALFREDO DE SOUZA AGUIAR NETO* e *ANA BEATRIZ MARQUES MOREIRA*
+Usuario: *ALFREDO DE SOUZA AGUIAR NETO* e *ANA BEATRIZ MARQUES MOREIRA*
 
 ## Usuários para Teste
 
@@ -13,7 +13,7 @@ Aluno: *ALFREDO DE SOUZA AGUIAR NETO* e *ANA BEATRIZ MARQUES MOREIRA*
 
 ## Funcionalidades do Sistema
 
-O aplicativo acadêmico desenvolvido para a disciplina de PROGRAMAÇÃO PARA DISPOSIVOS MÓVEIS I oferece diversas funcionalidades voltadas à gestão e acompanhamento da vida acadêmica dos alunos. A seguir, estão descritas as principais funcionalidades do sistema:
+O aplicativo acadêmico desenvolvido para a disciplina de PROGRAMAÇÃO PARA DISPOSIVOS MÓVEIS I oferece diversas funcionalidades voltadas à gestão e acompanhamento da vida acadêmica dos usuarios. A seguir, estão descritas as principais funcionalidades do sistema:
 
 ### 1. Login
 Permite o acesso seguro ao sistema por meio de autenticação com e-mail e senha. Usuários cadastrados podem acessar suas informações acadêmicas.
@@ -24,27 +24,27 @@ Após o login, o usuário é direcionado para a tela inicial, que apresenta seis
 - **Boletim (Semestre Atual):** Visualização do desempenho nas disciplinas do semestre, incluindo nome da disciplina, nota, frequência e status.
 - **Grade Curricular:** Exibição da grade curricular do curso, com seleção de curso via dropdown e listagem das disciplinas por período.
 - **Rematrícula Online:** Possibilita a seleção de disciplinas para rematrícula, com botão de confirmação.
-- **Situação Acadêmica:** Mostra o status acadêmico do aluno, como situação de documentos, pendências e matrícula ativa.
+- **Situação Acadêmica:** Mostra o status acadêmico do usuario, como situação de documentos, pendências e matrícula ativa.
 - **Análise Curricular:** Permite acompanhar o progresso do curso, mostrando uma barra de porcentagem e listando disciplinas concluídas e pendentes.
 
 ### 3. Boletim
 Exibe a lista de disciplinas do semestre atual, apresentando informações como nome, nota, frequência e status de aprovação.
 
 ### 4. Grade Curricular
-Permite ao aluno visualizar a grade curricular completa, selecionar o curso (quando aplicável) e acessar a relação de disciplinas organizadas por período.
+Permite ao usuario visualizar a grade curricular completa, selecionar o curso (quando aplicável) e acessar a relação de disciplinas organizadas por período.
 
 ### 5. Rematrícula
-Facilita o processo de rematrícula, onde o aluno pode selecionar as disciplinas desejadas e confirmar a matrícula em um único lugar.
+Facilita o processo de rematrícula, onde o usuario pode selecionar as disciplinas desejadas e confirmar a matrícula em um único lugar.
 
 ### 6. Situação Acadêmica
-Apresenta o estado atual do aluno em relação a documentos, pendências financeiras ou acadêmicas, e matrícula.
+Apresenta o estado atual do usuario em relação a documentos, pendências financeiras ou acadêmicas, e matrícula.
 
 ### 7. Análise Curricular
-Mostra o avanço do aluno no curso por meio de uma barra de porcentagem e lista detalhada de disciplinas já concluídas e aquelas que ainda precisam ser cursadas.
+Mostra o avanço do usuario no curso por meio de uma barra de porcentagem e lista detalhada de disciplinas já concluídas e aquelas que ainda precisam ser cursadas.
 
 ---
 
-Essas funcionalidades visam proporcionar uma experiência completa para o aluno no acompanhamento de sua trajetória acadêmica, tornando o gerenciamento de informações mais prático e acessível.
+Essas funcionalidades visam proporcionar uma experiência completa para o usuario no acompanhamento de sua trajetória acadêmica, tornando o gerenciamento de informações mais prático e acessível.
 
 ## Screenshots do Aplicativo
 
@@ -68,7 +68,7 @@ Essas funcionalidades visam proporcionar uma experiência completa para o aluno 
 
 ## Sobre o Aplicativo
 
-Este aplicativo foi desenvolvido como parte do curso de **PROGRAMACAO PARA DISPOSITIVOS MOVEIS I** na **UNIVERSIDADE ESTADUAL DO TOCANTINS** pelo aluno **ALFREDO DE SOUZA AGUIAR NETO**.
+Este aplicativo foi desenvolvido como parte do curso de **PROGRAMACAO PARA DISPOSITIVOS MOVEIS I** na **UNIVERSIDADE ESTADUAL DO TOCANTINS** pelo usuario **ALFREDO DE SOUZA AGUIAR NETO**.
 O aplicativo permite aos usuários:
 - Adicionar, editar e excluir entradas de mídias.
 - Adicionar resenhas para cada mídia, incluindo notas e comentários.

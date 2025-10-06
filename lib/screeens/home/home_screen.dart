@@ -22,7 +22,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: Text('PORTAL DO ALUNO'),
+        title: Text('PORTAL DO USUARIO'),
         actions: [
           IconButton(
             icon: Icon(Icons.logout, color: Colors.white),

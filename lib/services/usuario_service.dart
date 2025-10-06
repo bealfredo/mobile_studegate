@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
@@ -7,8 +6,6 @@ import 'package:mobile_studegate/main.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 // ignore: depend_on_referenced_packages
 import 'package:http_parser/http_parser.dart';
-// ignore: depend_on_referenced_packages
-import 'package:path/path.dart' as path;
 
 
 // Future<dynamic> getMedias() async {
@@ -59,7 +56,7 @@ Future<http.Response> loginStudent(String login, String senha) async {
   final requestBody = jsonEncode({
     'login': login,
     'senha': senha,
-    'idTipoPerfil': 5  // Valor fixo para perfil de aluno
+    'idTipoPerfil': 5  // Valor fixo para perfil de usuario
   });
 
   try {
@@ -79,8 +76,8 @@ Future<http.Response> loginStudent(String login, String senha) async {
   }
 }
 
-// Atualiza dados do próprio aluno (self-update) conforme o endpoint de PATCH /alunos/selfupdate
-Future<http.Response> updateAluno(Map<String, dynamic> alunoContato) async {
+// Atualiza dados do próprio usuario (self-update) conforme o endpoint de PATCH /usuarios/selfupdate
+Future<http.Response> updateUsuario(Map<String, dynamic> usuarioContato) async {
 
   final url = Uri.parse('$baseUrlApi/alunos/selfupdate');
 
@@ -104,7 +101,7 @@ Future<http.Response> updateAluno(Map<String, dynamic> alunoContato) async {
   final response = await http.patch(
     url,
     headers: headers,
-  body: jsonEncode(alunoContato),
+  body: jsonEncode(usuarioContato),
   );
 
   return response;
@@ -112,7 +109,7 @@ Future<http.Response> updateAluno(Map<String, dynamic> alunoContato) async {
 }
 
 
-Future<http.Response> uploadImagemAluno(String userId, XFile imagem) async {
+Future<http.Response> uploadImagemUsuario(String userId, XFile imagem) async {
   final uri = Uri.parse('$baseUrlApi/alunos/$userId/upload/imagem');
 
   var request = http.MultipartRequest('PATCH', uri); // Corrigido de POST para PATCH
@@ -121,8 +118,8 @@ Future<http.Response> uploadImagemAluno(String userId, XFile imagem) async {
   try {
     final box = await Hive.openBox('auth_box');
     final token = box.get('auth_token');
-    if (token != null && (token as String).isNotEmpty) {
-      request.headers['Authorization'] = (token as String).startsWith('Bearer ')
+    if (token is String && token.isNotEmpty) {
+      request.headers['Authorization'] = token.startsWith('Bearer ')
           ? token
           : 'Bearer $token';
     }
@@ -153,7 +150,7 @@ Future<http.Response> uploadImagemAluno(String userId, XFile imagem) async {
 }
 
 /// Recupera as informações do usuário autenticado usando o token salvo
-Future<http.Response> getAlunoByToken() async {
+Future<http.Response> getUsuarioByToken() async {
   final url = Uri.parse('$baseUrlApi/alunos/findbytoken');
 
   // Recupera token salvo no Hive (se existir)

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:mobile_studegate/screeens/perfil/upload_foto_screen.dart';
 import 'package:mobile_studegate/models/curso.dart';
-import 'package:mobile_studegate/models/aluno.dart';
+import 'package:mobile_studegate/models/usuario.dart';
 import 'package:mobile_studegate/main.dart';
-import 'package:mobile_studegate/services/aluno_service.dart';
+import 'package:mobile_studegate/services/usuario_service.dart';
 import 'package:mobile_studegate/screeens/perfil/usuario_edit_screen.dart';
-// import 'package:mobile_studegate/views/upload_imagem_aluno.dart'; // Certifique-se que esse caminho está correto
+// import 'package:mobile_studegate/views/upload_imagem_usuario.dart'; // Certifique-se que esse caminho está correto
 
 class PerfilViewScreen extends StatefulWidget {
   final Curso curso;
@@ -19,27 +19,27 @@ class PerfilViewScreen extends StatefulWidget {
 }
 
 class _PerfilViewScreenState extends State<PerfilViewScreen> {
-  Aluno? _aluno;
+  Usuario? _usuario;
   bool _loading = true;
   String? _error;
 
   @override
   void initState() {
     super.initState();
-    _fetchAluno();
+    _fetchUsuario();
   }
 
-  Future<void> _fetchAluno() async {
+  Future<void> _fetchUsuario() async {
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
-      final resp = await getAlunoByToken();
+      final resp = await getUsuarioByToken();
       if (resp.statusCode >= 200 && resp.statusCode < 300 && resp.body.isNotEmpty) {
         final data = jsonDecode(utf8.decode(resp.bodyBytes));
         setState(() {
-          _aluno = Aluno.fromJson(data);
+          _usuario = Usuario.fromJson(data);
           _loading = false;
         });
       } else {
@@ -57,7 +57,7 @@ class _PerfilViewScreenState extends State<PerfilViewScreen> {
   }
 
   List<Widget> _buildDocumentoCards() {
-    final user = _aluno;
+    final user = _usuario;
     if (user == null) return [];
 
     bool _has(String? v) => (v ?? '').trim().isNotEmpty;
@@ -102,7 +102,7 @@ class _PerfilViewScreenState extends State<PerfilViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-  final user = _aluno;
+  final user = _usuario;
 
   final userImage =
     '$baseUrlApi/alunos/${user?.id}/download/imagem/${user?.imagemPrincipal}';
@@ -224,11 +224,11 @@ class _PerfilViewScreenState extends State<PerfilViewScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const EditarUsuario(),
+                              builder: (context) => EditarUsuario(),
                             ),
                           ).then((ok) async {
                             if (ok == true) {
-                              await _fetchAluno();
+                              await _fetchUsuario();
                             }
                           });
                         },
@@ -267,7 +267,7 @@ class _PerfilViewScreenState extends State<PerfilViewScreen> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async {
-                await _fetchAluno();
+                await _fetchUsuario();
               },
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),

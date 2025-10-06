@@ -1,18 +1,18 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:mobile_studegate/models/aluno.dart';
+import 'package:mobile_studegate/models/usuario.dart';
 import 'package:http/http.dart' as http;
-import 'package:mobile_studegate/services/aluno_service.dart';
+import 'package:mobile_studegate/services/usuario_service.dart';
 import 'dart:convert';
 
 class AuthProvider extends ChangeNotifier {
-  Aluno? _user;
+  Usuario? _user;
   bool _isLoading = false;
   final String _boxName = 'auth_box';
   String? _errorMessage;
   String? _token; // Authorization token returned in headers
 
-  Aluno? get user => _user;
+  Usuario? get user => _user;
   bool get isLoggedIn => _user != null;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
@@ -92,7 +92,7 @@ class AuthProvider extends ChangeNotifier {
     // Fallback: tenta carregar do cache primeiro (exibição imediata/offline)
     if (cachedUserData != null) {
       try {
-        _user = Aluno.fromJson(cachedUserData);
+        _user = Usuario.fromJson(cachedUserData);
       } catch (_) {
         _user = null;
       }
@@ -104,7 +104,7 @@ class AuthProvider extends ChangeNotifier {
     // Se existir token, sempre buscar informações atualizadas do usuário
     if (_token != null && _token!.isNotEmpty) {
       try {
-        final response = await getAlunoByToken();
+        final response = await getUsuarioByToken();
 
         // Atualiza token se servidor enviar um novo no header
         final headers = response.headers;
@@ -117,7 +117,7 @@ class AuthProvider extends ChangeNotifier {
         if (response.statusCode >= 200 && response.statusCode < 300 && response.body.isNotEmpty) {
           try {
             final data = jsonDecode(utf8.decode(response.bodyBytes));
-            _user = Aluno.fromJson(data);
+            _user = Usuario.fromJson(data);
             // Atualiza o cache com as novas informações
             await _saveUserData();
           } catch (_) {
@@ -196,7 +196,7 @@ class AuthProvider extends ChangeNotifier {
           
           // Login bem-sucedido - processa os dados do usuário
           try {
-            _user = Aluno.fromJson(responseData);
+            _user = Usuario.fromJson(responseData);
             await _saveUserData();
             _isLoading = false;
             notifyListeners();

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_studegate/main.dart';
 import 'package:mobile_studegate/providers/auth_provider.dart';
-import 'package:mobile_studegate/services/aluno_service.dart';
+import 'package:mobile_studegate/services/usuario_service.dart';
 import 'package:provider/provider.dart';
 
 class EditarUsuario extends StatefulWidget {
@@ -59,20 +59,20 @@ class _EditarUsuarioState extends State<EditarUsuario> {
   }
 
   void _carregarDadosDoUsuario() {
-    final aluno = Provider.of<AuthProvider>(context, listen: false).user;
-    if (aluno != null) {
-      _corRacaController.text = aluno.corRaca ?? '';
-      _ufController.text = aluno.uf ?? '';
-      _cidadeController.text = aluno.cidade ?? '';
-      _bairroController.text = aluno.bairro ?? '';
-      _cepController.text = aluno.cep ?? '';
-      _logradouroController.text = aluno.logradouro ?? '';
-      _numeroController.text = aluno.numero ?? '';
-      _complementoController.text = aluno.complemento ?? '';
-      _emailPessoalController.text = aluno.emailPessoal ?? '';
-      _telefoneCelular1Controller.text = aluno.telefoneCelular1 ?? '';
-      _telefoneCelular2Controller.text = aluno.telefoneCelular2 ?? '';
-      _telefoneFixoController.text = aluno.telefoneFixo ?? '';
+    final usuario = Provider.of<AuthProvider>(context, listen: false).user;
+    if (usuario != null) {
+      _corRacaController.text = usuario.corRaca ?? '';
+      _ufController.text = usuario.uf ?? '';
+      _cidadeController.text = usuario.cidade ?? '';
+      _bairroController.text = usuario.bairro ?? '';
+      _cepController.text = usuario.cep ?? '';
+      _logradouroController.text = usuario.logradouro ?? '';
+      _numeroController.text = usuario.numero ?? '';
+      _complementoController.text = usuario.complemento ?? '';
+      _emailPessoalController.text = usuario.emailPessoal ?? '';
+      _telefoneCelular1Controller.text = usuario.telefoneCelular1 ?? '';
+      _telefoneCelular2Controller.text = usuario.telefoneCelular2 ?? '';
+      _telefoneFixoController.text = usuario.telefoneFixo ?? '';
     }
   }
 
@@ -99,8 +99,8 @@ class _EditarUsuarioState extends State<EditarUsuario> {
         _isLoading = true;
       });
 
-      final aluno = Provider.of<AuthProvider>(context, listen: false).user;
-      if (aluno == null) {
+      final usuario = Provider.of<AuthProvider>(context, listen: false).user;
+      if (usuario == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Usuário não encontrado')),
         );
@@ -128,7 +128,7 @@ class _EditarUsuarioState extends State<EditarUsuario> {
       putIfNotEmpty("telefoneFixo", _telefoneFixoController.text);
 
       try {
-        final response = await updateAluno(dadosAtualizados);
+        final response = await updateUsuario(dadosAtualizados);
         setState(() {
           _isLoading = false;
         });
@@ -231,8 +231,8 @@ class _EditarUsuarioState extends State<EditarUsuario> {
       ),
       body: Consumer<AuthProvider>(
         builder: (context, authProvider, _) {
-          final aluno = authProvider.user;
-          if (aluno == null) {
+          final usuario = authProvider.user;
+          if (usuario == null) {
             return const Center(child: Text('Usuário não encontrado'));
           }
           return _isLoading
@@ -252,11 +252,11 @@ class _EditarUsuarioState extends State<EditarUsuario> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('${aluno.nome} ${aluno.sobrenome}',
+                                    Text('${usuario.nome} ${usuario.sobrenome}',
                                         style: const TextStyle(
                                             fontSize: 18, fontWeight: FontWeight.bold)),
                                     const SizedBox(height: 8),
-                                    Text('Matrícula: ${aluno.matricula}')
+                                    Text('Matrícula: ${usuario.matricula}')
                                   ],
                                 ),
                               ),

@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:mobile_studegate/models/curso.dart';
 
-class Aluno {
+class Usuario {
   int id;
   int periodoAtual;
   String matricula;
@@ -29,7 +28,7 @@ class Aluno {
   String? telefoneCelular2;
   String? telefoneFixo;
   
-  Aluno({
+  Usuario({
     required this.id,
     required this.periodoAtual,
     required this.matricula,
@@ -56,11 +55,11 @@ class Aluno {
     this.telefoneFixo,
   });
 
-  factory Aluno.fromJson(dynamic jsonData) {
+  factory Usuario.fromJson(dynamic jsonData) {
     // Garantir que estamos trabalhando com um Map
     final json = jsonData as Map;
     
-    return Aluno(
+    return Usuario(
       id: (json['id'] as num).toInt(),
       periodoAtual: (json['periodoAtual'] as num).toInt(),
       matricula: json['matricula'],
